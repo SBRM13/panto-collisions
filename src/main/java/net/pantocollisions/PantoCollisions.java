@@ -119,7 +119,7 @@ public final class PantoCollisions implements ModInitializer {
         drive.boosting = false;
         drive.drifting = false;
         drive.burnout = false;
-        if (drive instanceof DriveAccess access) {
+        if (((Object) drive) instanceof DriveAccess access) {
             access.pantoCollisions$setLateral(0.0);
             access.pantoCollisions$setSpin(0.0);
         }
@@ -233,13 +233,13 @@ public final class PantoCollisions implements ModInitializer {
      */
     public static double getWorldVx(Pico car, Drive drive) {
         double rad = Math.toRadians(car.getYaw());
-        double lat = (drive instanceof DriveAccess a) ? a.pantoCollisions$getLateral() : 0.0;
+        double lat = (((Object) drive) instanceof DriveAccess a) ? a.pantoCollisions$getLateral() : 0.0;
         return -Math.sin(rad) * drive.speed + Math.cos(rad) * lat;
     }
 
     public static double getWorldVz(Pico car, Drive drive) {
         double rad = Math.toRadians(car.getYaw());
-        double lat = (drive instanceof DriveAccess a) ? a.pantoCollisions$getLateral() : 0.0;
+        double lat = (((Object) drive) instanceof DriveAccess a) ? a.pantoCollisions$getLateral() : 0.0;
         return Math.cos(rad) * drive.speed + Math.sin(rad) * lat;
     }
 
@@ -248,7 +248,7 @@ public final class PantoCollisions implements ModInitializer {
         double cos = Math.cos(rad);
         double sin = Math.sin(rad);
         drive.speed = vz * cos - vx * sin;
-        if (drive instanceof DriveAccess access) {
+        if (((Object) drive) instanceof DriveAccess access) {
             access.pantoCollisions$setLateral(vx * cos + vz * sin);
         }
         drive.dx = vx;
@@ -293,7 +293,7 @@ public final class PantoCollisions implements ModInitializer {
 
             // 1. Особый случай: крипер сразу взрывает машину и убивает всех внутри неё
             if (target instanceof CreeperEntity creeper) {
-                float power = creeper.isCharged()
+                float power = creeper.shouldRenderOverlay()
                         ? CollisionConfig.CHARGED_CREEPER_EXPLOSION_POWER
                         : CollisionConfig.CREEPER_EXPLOSION_POWER;
                 creeper.discard();
@@ -432,7 +432,7 @@ public final class PantoCollisions implements ModInitializer {
 
             if (!otherHolder.pantoCollisions$isWrecked()) {
                 setWorldVelocity(other, d2, vx2 + nx * impulse, vz2 + nz * impulse);
-                if (d2 instanceof DriveAccess a2) {
+                if (((Object) d2) instanceof DriveAccess a2) {
                     double spinKick = ((world.random.nextBoolean() ? 1.0 : -1.0) * Math.min(0.18, impulse * 0.28));
                     a2.pantoCollisions$setSpin(MathHelper.clamp(a2.pantoCollisions$getSpin() + spinKick, -0.24, 0.24));
                 }
