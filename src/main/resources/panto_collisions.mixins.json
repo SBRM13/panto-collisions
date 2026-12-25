@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "net.pantocollisions.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PicoMixin",
+    "DriveMixin"
+  ],
+  "client": [
+    "ClientRenderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

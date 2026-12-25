@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "panto_collisions",
+  "version": "1.0.0",
+  "name": "Panto Collisions & Damage",
+  "description": "Adds mob/player collision blocking, speed-scaled ramming damage, creeper detonation, slime bounce, GTA-style car bumping, visual crumpling, and wreck explosions to Benefactor Panto.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.pantocollisions.PantoCollisions"
+    ],
+    "client": [
+      "net.pantocollisions.PantoCollisionsClient"
+    ]
+  },
+  "mixins": [
+    "panto_collisions.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "pico": ">=3.5.0"
+  }
+}
